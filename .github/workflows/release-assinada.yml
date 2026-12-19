@@ -23,28 +23,28 @@ jobs:
       - name: Obter o ez-ai em commit fixo (ainda nao esta no npm)
         run: |
           git clone https://github.com/EduCarvalhoO/ez-ai.git "$RUNNER_TEMP/ez-ai"
-          git -C "$RUNNER_TEMP/ez-ai" checkout 2362f40e1bb670461b6c53bfe61e1e062b37d0e9
+          git -C "$RUNNER_TEMP/ez-ai" checkout 3d09621cc982ab4d0ee44c0609d9937984bb9881
           cd "$RUNNER_TEMP/ez-ai"
           npm ci --ignore-scripts
           npm run build
       - name: Calcular o hash do conteudo do pacote
         run: |
           set -euo pipefail
-          # A arvore do commit da tag, sem .git: e o que quem instala le. hash-pacote exige caminho relativo.
+          # A arvore do commit da tag, sem .git: e o que quem instala le. hash-package exige caminho relativo.
           RAIZ="$PWD"
           mkdir "$RUNNER_TEMP/pacote" && git archive HEAD | tar -x -C "$RUNNER_TEMP/pacote"
           cd "$RUNNER_TEMP"
-          HASH="$(node ez-ai/dist/cli/index.js hash-pacote pacote)"
+          HASH="$(node ez-ai/dist/cli/index.js hash-package pacote)"
           case "$HASH" in sha256:*) ;; *) echo "hash invalido: '$HASH'"; exit 1 ;; esac
           printf '%s' "$HASH" > "$RAIZ/hash.txt"
           cat "$RAIZ/hash.txt"
       - name: Assinar o hash (keyless)
-        run: cosign sign-blob --yes --bundle harness-pacote.sigstore.json hash.txt
+        run: cosign sign-blob --yes --bundle harness-package.sigstore.json hash.txt
       - name: Publicar o bundle no commit da tag
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add harness-pacote.sigstore.json
+          git add harness-package.sigstore.json
           git commit -m "chore: bundle de assinatura de ${GITHUB_REF_NAME}"
           git tag -f "${GITHUB_REF_NAME}"
           git push --force origin "refs/tags/${GITHUB_REF_NAME}"
