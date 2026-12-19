@@ -1,7 +1,7 @@
 {
   "manifestVersion": 0,
   "name": "educarvalhoo/workflow-feature",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Workflow de feature com gates: ficha, revisão da documentação, execução, revisão de código e entrega",
   "license": "FSL-1.1-ALv2",
   "repository": "https://github.com/educarvalhoo/workflow-feature",

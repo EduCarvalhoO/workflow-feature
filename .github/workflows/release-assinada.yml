@@ -23,7 +23,7 @@ jobs:
       - name: Obter o ez-ai em commit fixo (ainda nao esta no npm)
         run: |
           git clone https://github.com/EduCarvalhoO/ez-ai.git "$RUNNER_TEMP/ez-ai"
-          git -C "$RUNNER_TEMP/ez-ai" checkout e8a9ceb9b4b78630c7c16d3a658a6cb5fdc8799d
+          git -C "$RUNNER_TEMP/ez-ai" checkout 67ddccfb973b18d7bf1968ea272e3e85eb1ad03b
           cd "$RUNNER_TEMP/ez-ai"
           npm ci --ignore-scripts
           npm run build
